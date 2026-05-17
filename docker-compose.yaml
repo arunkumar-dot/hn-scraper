@@ -1,0 +1,37 @@
+services:
+    db:
+        image: postgres:16-alpine
+        container_name: hn_postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: hn
+            POSTGRES_PASSWORD: hn_dev
+            POSTGRES_DB: hn_scraper
+        ports:
+            - "5433:5432"
+        volumes:
+            - hn_pgdata:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U hn -d hn_scraper"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
+            
+    redis:
+        image: redis:7-alpine
+        container_name: hn_redis 
+        restart: unless-stopped
+        ports:
+            - "6379:6379"
+        volumes:
+            - hn_redisdata:/data
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 5s
+            timeout: 3s
+            retries: 5
+
+
+volumes:
+    hn_pgdata:
+    hn_redisdata:
