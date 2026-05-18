@@ -17,7 +17,7 @@ const ingestWorker = new Worker<IngestJobData>('hn-injest', async (job) => {
     return { status: 'success' };
 }, {
     connection,
-    concurrency: 5,
+    concurrency: 50,
 });
 ingestWorker.on('completed', (job, result) => {
     console.log(`Job ${job.id} completed:`, result);

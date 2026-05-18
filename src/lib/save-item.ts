@@ -30,6 +30,7 @@ async function saveItem(item: HnItem) {
             rawJson: item as any,
         },
     });
+    await prisma.$executeRaw`UPDATE  "HnItem" SET "searchVector" = to_tsvector('english', coalesce(${item.title ?? ''},'') || ' ' || coalesce(${item.text ?? ''},'')) WHERE id = ${item.id}`;
 }
 
 export { saveItem }

@@ -8,7 +8,8 @@
     "hello": "tsx src/hello.ts",
     "worker": "tsx src/workers/ingest-worker.ts",
     "enqueue:test": "tsx src/scripts/enqueue-test.ts",
-    "api": "tsx src/api/server.ts"
+    "api": "tsx src/api/server.ts",
+    "backfill": "tsx src/scripts/backfill.ts"
   },
   "keywords": [],
   "author": "",

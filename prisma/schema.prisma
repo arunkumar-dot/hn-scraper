@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -11,16 +6,24 @@ datasource db {
   provider = "postgresql"
 }
 
-model HnItem{
-  id Int @id
-  type String
-  by String?
-  time DateTime?
-  text String?
-  url String?
-  title String?
-  score Int?
-  kids Int[]
-  fetchedAt  DateTime  @default(now())
-  rawJson    Json
+model HnItem {
+  id        Int       @id
+  type      String
+  by        String?
+  time      DateTime?
+  text      String?
+  url       String?
+  title     String?
+  score     Int?
+  kids      Int[]
+  fetchedAt DateTime  @default(now())
+  rawJson   Json
+  searchVector Unsupported("tsvector")?
+}
+
+model IngestCheckpoint {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  lastItemId  Int      @default(0)
+  updatedAt   DateTime @updatedAt
 }
